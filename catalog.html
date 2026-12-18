@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог Pumpkin: товары, фильтры, характеристики.">
+  <title>Каталог — Pumpkin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">Pumpkin</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <ol>
+            <li><a href="index.html">Главная</a></li>
+            <li>Каталог</li>
+          </ol>
+        </nav>
+
+        <h1>Каталог декораций</h1>
+
+        <div class="catalog-layout">
+          <aside class="catalog-filters" aria-label="Фильтры каталога">
+            <h2>Поиск и фильтры</h2>
+
+            <label for="search">Поиск по названию</label>
+            <input id="search" type="search" placeholder="Например, гирлянда">
+
+            <label for="category-filter">Категория</label>
+            <select id="category-filter">
+              <option value="all">Все товары</option>
+              <option value="girlyandy">Гирлянды</option>
+              <option value="bouquets">Букеты</option>
+              <option value="candlesticks">Подсвечники</option>
+            </select>
+
+            <label for="sort">Сортировка</label>
+            <select id="sort">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Цена по возрастанию</option>
+              <option value="price-desc">Цена по убыванию</option>
+              <option value="title">По названию</option>
+            </select>
+
+            <p id="catalog-count" class="form-message" role="status"></p>
+          </aside>
+
+          <div class="products-grid" id="catalog-products"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cart-title">
+      <div class="container">
+        <h2 id="cart-title">Корзина <span id="cart-count">0</span></h2>
+        <div id="cart-items"></div>
+        <p id="cart-total">Итого: 0 ₽</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Учебный проект Pumpkin · <a href="contacts.html">Контакты</a></p></div>
+  </footer>
+
+  <a class="up-button" href="#top" aria-label="Наверх">↑</a>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
