@@ -54,16 +54,19 @@
     }, 0);
   }
 
+  function getCount() {
+    return cart.reduce(function (sum, item) {
+      return sum + (item.qty || 1);
+    }, 0);
+  }
+
   function renderCart() {
     const countElement = document.getElementById('cart-count');
     const listElement = document.getElementById('cart-items');
     const totalElement = document.getElementById('cart-total');
 
     if (countElement) {
-      const count = cart.reduce(function (sum, item) {
-        return sum + (item.qty || 1);
-      }, 0);
-      countElement.textContent = String(count);
+      countElement.textContent = String(getCount());
     }
 
     if (!listElement) {
@@ -86,7 +89,10 @@
         title.textContent = item.title + ' × ' + (item.qty || 1);
 
         const price = document.createElement('span');
-        price.textContent = (item.price * (item.qty || 1)) + ' ₽';
+        const itemTotal = item.price * (item.qty || 1);
+        price.textContent = typeof formatPrice === 'function'
+          ? formatPrice(itemTotal)
+          : itemTotal + ' ₽';
 
         const removeButton = document.createElement('button');
         removeButton.type = 'button';
@@ -102,7 +108,10 @@
     }
 
     if (totalElement) {
-      totalElement.textContent = 'Итого: ' + getTotal() + ' ₽';
+      const totalText = typeof formatPrice === 'function'
+        ? formatPrice(getTotal())
+        : getTotal() + ' ₽';
+      totalElement.textContent = 'Итого: ' + totalText;
     }
   }
 
