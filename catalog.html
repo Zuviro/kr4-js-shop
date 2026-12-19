@@ -7,6 +7,10 @@
   <title>Каталог — Pumpkin</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/catalog.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -43,29 +47,44 @@
           <aside class="catalog-filters" aria-label="Фильтры каталога">
             <h2>Поиск и фильтры</h2>
 
-            <label for="search">Поиск по названию</label>
-            <input id="search" type="search" placeholder="Например, гирлянда">
+            <div class="catalog-controls__group">
+              <label for="catalog-search">Поиск товара</label>
+              <input
+                id="catalog-search"
+                class="catalog-controls__input"
+                type="search"
+                placeholder="Введите название товара"
+                autocomplete="off"
+              >
+            </div>
 
-            <label for="category-filter">Категория</label>
-            <select id="category-filter">
-              <option value="all">Все товары</option>
-              <option value="girlyandy">Гирлянды</option>
-              <option value="bouquets">Букеты</option>
-              <option value="candlesticks">Подсвечники</option>
-            </select>
+            <div class="catalog-controls__group">
+              <label for="category-filter">Категория</label>
+              <select id="category-filter" class="catalog-controls__select">
+                <option value="all">Все категории</option>
+                <option value="girlyandy">Гирлянды</option>
+                <option value="bouquets">Букеты</option>
+                <option value="candlesticks">Подсвечники</option>
+              </select>
+            </div>
 
-            <label for="sort">Сортировка</label>
-            <select id="sort">
-              <option value="default">По умолчанию</option>
-              <option value="price-asc">Цена по возрастанию</option>
-              <option value="price-desc">Цена по убыванию</option>
-              <option value="title">По названию</option>
-            </select>
+            <div class="catalog-controls__group">
+              <label for="sort-select">Сортировка</label>
+              <select id="sort-select" class="catalog-controls__select">
+                <option value="default">По умолчанию</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="title-asc">По названию А-Я</option>
+              </select>
+            </div>
 
-            <p id="catalog-count" class="form-message" role="status"></p>
+            <p class="catalog-count" aria-live="polite"></p>
           </aside>
 
-          <div class="products-grid" id="catalog-products"></div>
+          <div>
+            <p class="catalog-empty" hidden>По выбранным условиям товары не найдены.</p>
+            <div class="products-grid" data-products-container></div>
+          </div>
         </div>
       </div>
     </section>
@@ -77,6 +96,13 @@
         <p id="cart-total">Итого: 0 ₽</p>
       </div>
     </section>
+    <section class="section js-check" aria-labelledby="js-check-title">
+      <div class="container">
+        <h2 id="js-check-title">Проверка JavaScript</h2>
+        <p class="js-message">JavaScript пока не выполнился.</p>
+        <pre class="product-output"></pre>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -84,9 +110,5 @@
   </footer>
 
   <a class="up-button" href="#top" aria-label="Наверх">↑</a>
-  <script src="js/data.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/catalog.js"></script>
-  <script src="js/main.js"></script>
 </body>
 </html>

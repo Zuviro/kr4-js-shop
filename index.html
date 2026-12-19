@@ -7,6 +7,10 @@
   <title>Pumpkin — осенние декорации</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/featured.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -16,7 +20,9 @@
       <a class="logo" href="index.html">Pumpkin</a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
+          <li class="site-nav__item">
+            <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
+          </li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
@@ -32,72 +38,17 @@
       <div class="container">
         <h1>Атмосферные декорации для дома</h1>
         <p>Небольшой каталог с примерами семантической разметки, карточки товара и формы заявки.</p>
-        <a class="button" href="catalog.html">Перейти в каталог</a>
+        <div class="hero__actions">
+          <a class="button" href="catalog.html">Перейти в каталог</a>
+          <button class="button button--secondary js-open-order" type="button">Оставить заявку</button>
+        </div>
       </div>
     </section>
 
     <section class="section" id="popular">
       <div class="container">
         <h2>Популярное</h2>
-        <div class="products-grid">
-          <article class="product-card product-card--discount">
-            <span class="product-card__badge">Скидка</span>
-            <img
-              class="product-card__image"
-              src="images/Listopad.jpg"
-              srcset="images/Listopad.jpg 640w"
-              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-              alt="Гирлянда Листопад на батарейках"
-              width="640"
-              height="480"
-              loading="lazy"
-            >
-            <div class="product-card__content">
-              <h3 class="product-card__title">Гирлянда "Листопад"</h3>
-              <p class="product-card__description">Гирлянда на батарейках, 2м</p>
-              <p class="product-card__price">250 ₽</p>
-              <a class="button" href="product.html">Подробнее</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              class="product-card__image"
-              src="images/Osen.jpg"
-              srcset="images/Osen.jpg 640w"
-              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-              alt="Искусственный букет Осень в вазе"
-              width="640"
-              height="480"
-              loading="lazy"
-            >
-            <div class="product-card__content">
-              <h3 class="product-card__title">Искуственный букет "Осень"</h3>
-              <p class="product-card__description">Настольнаяя декорация в вазе</p>
-              <p class="product-card__price">150 ₽</p>
-              <a class="button" href="product.html">Подробнее</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              class="product-card__image"
-              src="images/Tykva.jpg"
-              srcset="images/Tykva.jpg 640w"
-              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-              alt="Металлический подсвечник Тыква"
-              width="640"
-              height="480"
-              loading="lazy"
-            >
-            <div class="product-card__content">
-              <h3 class="product-card__title">Подсвечник "Тыква"</h3>
-              <p class="product-card__description">Металличский подсвечник для чайной свечи</p>
-              <p class="product-card__price">366 ₽</p>
-              <a class="button" href="product.html">Подробнее</a>
-            </div>
-          </article>
-        </div>
+        <div class="products-grid" id="featured-products"></div>
       </div>
     </section>
 
@@ -117,23 +68,26 @@
   </footer>
 
   <dialog class="order-dialog" id="order-dialog">
-    <form class="order-form" id="order-form" action="#" method="post">
+    <form class="order-form" id="order-form" action="#" method="post" novalidate>
       <h2>Заявка на покупку</h2>
 
       <label for="order-name">Имя</label>
       <input id="order-name" name="name" type="text" minlength="2" maxlength="50" autocomplete="name" required>
+      <p class="form-error" id="order-name-error"></p>
 
       <label for="order-email">E-mail</label>
       <input id="order-email" name="email" type="email" placeholder="name@example.ru" autocomplete="email" required>
+      <p class="form-error" id="order-email-error"></p>
 
       <label for="order-phone">Телефон</label>
-      <input id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+79000000000" pattern="\+7[0-9]{10}" autocomplete="tel" required>
+      <input id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+79000000000" autocomplete="tel" required>
+      <p class="form-error" id="order-phone-error"></p>
 
       <label for="order-item">Товар</label>
       <select id="order-item" name="item" required>
         <option value="">Выберите товар</option>
         <option value="Listopad">Гирлянда "Листопад"</option>
-        <option value="Osen">Искуственный букет "Осень"</option>
+        <option value="Osen">Искусственный букет "Осень"</option>
         <option value="Tykva">Подсвечник "Тыква"</option>
         <option value="Zhyoludi">Гирлянда "Жёлуди"</option>
         <option value="Lesnoj_urozhaj">Подвесной декор "Лесной урожай"</option>
@@ -153,7 +107,7 @@
         Согласен на обработку данных
       </label>
 
-      <p class="form-message" id="form-message" role="status" hidden>Заявка отправлена.</p>
+      <p class="form-message" id="form-message" role="status" hidden></p>
 
       <div class="form-actions">
         <button class="button" type="submit">Отправить</button>
@@ -163,6 +117,5 @@
   </dialog>
 
   <a class="up-button" href="#top" aria-label="Наверх">↑</a>
-  <script src="js/main.js"></script>
 </body>
 </html>
